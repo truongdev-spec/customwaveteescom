@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - CustomWave Tees LLC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-wave-square me-2"></i>CustomWave Tees
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Header -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-5 fw-bold">Shopping Cart</h1>
+                    <p class="lead text-muted">Review and manage your items</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="products.html" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="cart-container">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div id="cart-summary">
+                        <!-- Order summary will be loaded here -->
+                    </div>
+                    
+                    <!-- Coupon Code -->
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Coupon Code</h5>
+                            <form class="d-flex gap-2" id="coupon-form">
+                                <input type="text" class="form-control" placeholder="Enter coupon code">
+                                <button type="submit" class="btn btn-outline-primary">Apply</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Why Shop With Us</h5>
+                            <div class="trust-badges">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-shield-alt text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0">Secure Checkout</h6>
+                                        <small class="text-muted">SSL encrypted payment</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-truck text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0">Free Shipping</h6>
+                                        <small class="text-muted">On orders over $50</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-undo text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0">Easy Returns</h6>
+                                        <small class="text-muted">30-day return policy</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-headset text-primary me-3"></i>
+                                    <div>
+                                        <h6 class="mb-0">24/7 Support</h6>
+                                        <small class="text-muted">Always here to help</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="py-5 bg-light" id="recently-viewed-section" style="display: none;">
+        <div class="container">
+            <h3 class="mb-4">Recently Viewed</h3>
+            <div class="row g-4" id="recently-viewed">
+                <!-- Recently viewed products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">CustomWave Tees LLC</h5>
+                    <p class="text-white-50 mb-3">Your destination for minimalist and aesthetic t-shirts that combine comfort with style.</p>
+                    <div class="contact-info">
+                        <p class="mb-2"><i class="fas fa-envelope me-2"></i>contact@customwavetees.com</p>
+                        <p class="mb-2"><i class="fas fa-phone me-2"></i>+1 307 999 4551</p>
+                        <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>30 N Gould St Ste N, Sheridan, WY 82801</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="privacy.html" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="shipping.html" class="text-white-50 text-decoration-none">Shipping Policy</a></li>
+                        <li class="mb-2"><a href="terms.html" class="text-white-50 text-decoration-none">Terms and Conditions</a></li>
+                        <li class="mb-2"><a href="returns.html" class="text-white-50 text-decoration-none">Returns and Refunds</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Stay Connected</h5>
+                    <p class="text-white-50 mb-3">Follow us on social media for updates and exclusive offers</p>
+                    <div class="social-links mb-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest fa-lg"></i></a>
+                    </div>
+                    <div class="payment-methods">
+                        <p class="text-white-50 small">We accept:</p>
+                        <i class="fab fa-cc-visa fa-lg me-2"></i>
+                        <i class="fab fa-cc-mastercard fa-lg me-2"></i>
+                        <i class="fab fa-cc-amex fa-lg me-2"></i>
+                        <i class="fab fa-cc-paypal fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white-50 my-4">
+            <div class="text-center">
+                <p class="mb-0 text-white-50">&copy; 2024 CustomWave Tees LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load cart when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+            loadRecentlyViewed();
+            initializeCouponForm();
+        });
+
+        // Load recently viewed products
+        function loadRecentlyViewed() {
+            const recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+            const recentlyViewedSection = document.getElementById('recently-viewed-section');
+            const recentlyViewedContainer = document.getElementById('recently-viewed');
+            
+            if (recentlyViewed.length === 0) {
+                recentlyViewedSection.style.display = 'none';
+                return;
+            }
+
+            recentlyViewedSection.style.display = 'block';
+            
+            recentlyViewed.forEach(productId => {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    const productCard = createProductCard(product);
+                    recentlyViewedContainer.innerHTML += productCard;
+                }
+            });
+        }
+
+        // Initialize coupon form
+        function initializeCouponForm() {
+            const couponForm = document.getElementById('coupon-form');
+            if (couponForm) {
+                couponForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const couponCode = this.querySelector('input[type="text"]').value;
+                    if (couponCode) {
+                        showToast('Coupon applied successfully!', 'success');
+                        this.reset();
+                    } else {
+                        showToast('Please enter a coupon code', 'error');
+                    }
+                });
+            }
+        }
+
+        // Track recently viewed products
+        function trackRecentlyViewed(productId) {
+            let recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+            
+            // Remove if already exists
+            recentlyViewed = recentlyViewed.filter(id => id !== productId);
+            
+            // Add to beginning
+            recentlyViewed.unshift(productId);
+            
+            // Keep only last 4 items
+            recentlyViewed = recentlyViewed.slice(0, 4);
+            
+            localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed));
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your entire cart?')) {
+                cart = [];
+                saveCart();
+                updateCartCount();
+                renderCart();
+                showToast('Cart cleared successfully', 'success');
+            }
+        }
+
+        // Update checkout button
+        function updateCheckoutButton() {
+            const checkoutBtn = document.querySelector('.btn-primary.w-100');
+            if (checkoutBtn && cart.length > 0) {
+                checkoutBtn.disabled = false;
+            } else if (checkoutBtn) {
+                checkoutBtn.disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
